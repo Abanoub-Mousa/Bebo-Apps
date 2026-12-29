@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bebo Apps</title><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#070708"><link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#070708;color:#f5f5f0;font-family:Cairo,system-ui,sans-serif;font-size:15px}
+a{color:inherit;text-decoration:none}button,input{font-family:inherit}.wrap{max-width:680px;margin:auto;padding:20px 16px 112px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:8px 2px 18px}.logo{font-weight:900;font-size:24px;letter-spacing:.02em}.logo span{color:#a3e635}
+.pill{background:#e11d2e;border-radius:999px;padding:7px 14px;font-weight:900;font-size:13px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}.stat{background:#121214;border:1px solid #2a2a30;border-radius:24px;padding:20px;text-align:center}.stat b{font-size:38px;display:block;line-height:1}.stat span{color:#bbb;font-weight:800}
+.progress{height:12px;background:#242429;border-radius:999px;overflow:hidden}.bar{height:100%;background:linear-gradient(90deg,#e11d2e,#facc15,#a3e635);transition:width .3s}
+.counts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.count{border-radius:24px;padding:18px;text-align:center;border:1px solid #2a2a30;background:#121214}.count b{font-size:34px;display:block}.count span{font-weight:900}.count.done{border-top:5px solid #a3e635}.count.left{border-top:5px solid #e11d2e}
+.section{margin:32px 0 14px;display:flex;justify-content:space-between;align-items:end}.section h2{margin:0;font-size:25px}.section span{color:#999;font-weight:800}
+.subjects{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.subject{aspect-ratio:1;background:#121214;border:1px solid #2a2a30;border-radius:22px;padding:12px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;position:relative;overflow:hidden}
+.subject:before{content:"";position:absolute;inset:0 0 auto;height:5px;background:var(--c)}.subject h3{margin:0;font-size:clamp(15px,4.4vw,22px);line-height:1.25;overflow-wrap:anywhere}.subject p{margin:8px 0 0;color:#aaa;font-weight:800;font-size:13px}
+.card{display:block;background:#121214;border:1px solid #2a2a30;border-radius:26px;padding:21px;position:relative;overflow:hidden}.card:before{content:"";position:absolute;inset:0 0 auto;height:5px;background:var(--c,#e11d2e)}.card h3{margin:2px 0 8px;font-size:21px}.card p{margin:0;color:#aaa;line-height:1.8;font-weight:700}
+.grid{display:grid;gap:14px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.grid2 .card{aspect-ratio:1;display:flex;flex-direction:column;justify-content:center;text-align:center;padding:16px}.grid2 .card h3{font-size:clamp(19px,5vw,27px)}
+.back{display:inline-block;background:#1b1b1f;border:1px solid #333;border-radius:999px;padding:9px 16px;font-weight:900;margin-bottom:18px}
+.hero h1{font-size:36px;line-height:1.15;margin:8px 0}.hero p{color:#bbb;line-height:1.9;font-weight:700}
+.search{width:100%;background:#121214;color:#fff;border:1px solid #333;border-radius:18px;padding:16px;font-size:17px;outline:none}.search:focus{border-color:#a3e635}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.chip{background:#1d1d21;border:1px solid #333;border-radius:999px;padding:6px 11px;color:#ddd;font-size:13px;font-weight:800}
+.tabs{display:flex;gap:8px;overflow:auto;padding:4px 0 14px}.tab{white-space:nowrap;background:#17171a;border:1px solid #333;color:#fff;border-radius:999px;padding:11px 16px;font-weight:900}.tab.active{background:#a3e635;color:#111;border-color:#a3e635}
+.empty{background:#121214;border:1px dashed #3a3a42;border-radius:24px;padding:26px;color:#bbb;line-height:1.9;text-align:center;font-weight:700}
+.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:16px 0}.action{background:#17171a;color:#fff;border:1px solid #333;border-radius:17px;padding:14px 6px;font-weight:900}.action.on{background:#e11d2e;border-color:#e11d2e}
+.bottom{position:fixed;inset:auto 10px 10px;max-width:660px;margin:auto;background:#141416f2;backdrop-filter:blur(16px);border:1px solid #333;border-radius:24px;display:grid;grid-template-columns:repeat(5,1fr);padding:8px;z-index:10}
+.bottom a{text-align:center;padding:10px 1px;color:#bbb;font-weight:900;font-size:13px}.bottom a.active{color:#a3e635}
+/* Timer */
+.timer-wrap{max-width:576px;margin:auto}.timer-head{text-align:center;font-size:21px;font-weight:900;direction:ltr}.phase-pill{display:block;width:max-content;max-width:100%;margin:12px auto 0;border-radius:999px;padding:7px 17px;font-weight:900}.phase-prep{background:#7f1d1d}.phase-actual,.phase-revision{background:#3f6212}
+.glass{background:#00000073;border:1px solid #ffffff26;border-radius:26px;padding:17px;backdrop-filter:blur(14px);box-shadow:0 22px 45px #000a;margin-top:18px}
+.tlabel{color:#d4d4d4;font-size:14px;font-weight:800}.tinput{width:100%;margin-top:8px;border-radius:14px;border:1px solid #ffffff33;background:#ffffff1a;color:#fff;padding:14px;font-size:19px;outline:none}.preview{margin-top:10px;color:#d4d4d4;font-weight:800}.preview b{color:#bef264;direction:ltr;display:inline-block}.error{color:#ff6b76;font-weight:900;margin-top:10px}
+.tbtn{width:100%;border:0;border-radius:18px;min-height:60px;padding:11px 14px;font-size:19px;font-weight:900;cursor:pointer;margin-top:11px}.tbtn small{display:block;font-size:13px;font-weight:800;opacity:.85;margin-top:2px}
+.gold{background:linear-gradient(135deg,#ffd94d,#f5a623);color:#111}.redbtn{background:linear-gradient(135deg,#f43f4f,#b91c1c);color:#fff}.teal{background:linear-gradient(135deg,#14b8a6,#0f766e);color:#fff}.lime{background:linear-gradient(135deg,#bef264,#84cc16);color:#111}.petrol{background:linear-gradient(135deg,#0e6b7a,#083f4d);color:#fff}.ghost{background:#ffffff14;color:#fff;border:1px solid #ffffff26}
+.live-top{display:flex;align-items:center;gap:10px}.reset{border:0;border-radius:16px;padding:12px 17px;font-weight:900;background:linear-gradient(135deg,#f43f4f,#b91c1c);color:#fff;direction:ltr}.lecture-pill{margin:auto;background:#0009;border:1px solid #ffffff26;border-radius:999px;padding:8px 17px;font-size:18px;font-weight:900;direction:ltr}
+.clock{direction:ltr;font-family:ui-monospace,monospace;font-size:clamp(52px,15vw,76px);font-weight:900;text-align:center;line-height:1.15;margin:18px 0 4px;font-variant-numeric:tabular-nums}.total{direction:ltr;text-align:center;font-weight:900}.total b{color:#facc15}.total span{color:#d4d4d4}
+.lapbar{direction:ltr;display:grid;grid-template-columns:73fr 27fr;border:1px solid #ffffff33;background:#ffffff1a;border-radius:18px;overflow:hidden;margin-top:18px}.lapbar button{background:transparent;color:#fff;border:0;padding:15px;font-weight:900;font-size:16px}.lapbar button:last-child{background:#ffffff26;border-left:1px solid #ffffff33}.lapbar button:disabled{opacity:.4}
+.laplist{direction:ltr;border:1px solid #ffffff26;background:#0006;border-radius:18px;margin-top:9px;overflow:hidden}.laprow{display:flex;justify-content:space-between;padding:12px 15px;border-bottom:1px solid #ffffff1a}.laprow:last-child{border:0}.laprow span{color:#d4d4d4;font-family:ui-monospace,monospace}
+.totals{display:grid;grid-template-columns:1fr 1fr;border:1px solid #ffffff26;background:#0000004d;border-radius:18px;margin-top:11px;overflow:hidden}.totals.one{grid-template-columns:1fr}.totals>div{padding:11px 13px;text-align:center}.totals>div+div{border-right:1px solid #ffffff26}.totals b{color:#facc15}.totals .time{direction:ltr;font-family:ui-monospace,monospace;font-weight:900}.totals small{display:block;color:#d4d4d4;direction:ltr}
+.status{text-align:center;color:#d4d4d4;font-weight:800;line-height:1.9;margin-top:13px}.status .goldtext{color:#facc15}.alert{background:#e11d2e;color:#fff;border-radius:18px;padding:15px;text-align:center;font-weight:900;margin-top:13px}
+.summary{border-color:#facc15}.summary h3{color:#facc15;margin-top:0}.srow{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #ffffff1a}.srow b{color:#facc15}
+.history-head{display:flex;justify-content:space-between;align-items:center;margin-top:26px}.history-head h2{margin:0}.daybtn{background:#0008;border:1px solid #ffffff26;color:#fff;border-radius:999px;padding:8px 17px;font-weight:900}
+.modal{position:fixed;inset:0;background:#000b;z-index:30;display:flex;align-items:flex-start;justify-content:center;padding:18px 12px}.dialog{width:100%;max-width:576px;max-height:88vh;overflow:auto;background:#141414f5;border:1px solid #ffffff26;border-radius:26px;padding:18px}.dialog-head{display:flex;justify-content:space-between;align-items:center}.close{background:#2a2a2a;color:#fff;border:0;border-radius:999px;width:38px;height:38px;font-size:19px}
+.dayrow{width:100%;display:flex;justify-content:space-between;background:#0006;color:#fff;border:1px solid #ffffff1a;border-radius:16px;padding:14px;margin-top:9px;font-weight:900}.studied{color:#14b8a6}.revised{color:#ff4757}
+.voice{width:100%;margin-top:14px}
+@media(max-width:430px){.subjects{gap:8px}.subject{border-radius:19px;padding:9px}.bottom a{font-size:12px}}
+.bell{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:999px;background:#facc15;color:#111;font-size:24px;transform:rotate(12deg);box-shadow:0 10px 24px #0009;border:0;cursor:pointer;position:relative}
+.bell:after{content:"";position:absolute;top:5px;inset-inline-start:5px;width:11px;height:11px;border-radius:50%;background:#e11d2e;border:2px solid #111}
+.alert-card{display:flex;align-items:center;gap:15px}.alert-card .grow{flex:1}
+.lecture-head{display:flex;align-items:center;justify-content:space-between;direction:ltr}.lecture-head h1{margin:0;font-size:38px}
+.done-num{color:#ff2e3e;font-weight:900}
+.achievement{background:#151515;border:1px solid #333;border-radius:26px;padding:18px;margin-top:8px}.achievement-top{display:flex;justify-content:space-between;align-items:center}.achievement small{color:#aaa;font-weight:800}.achievement .pct{font-size:38px;font-weight:900;line-height:1.1}.ring{width:82px;height:82px;border-radius:50%;display:grid;place-items:center;flex:0 0 auto}.ring>div{width:62px;height:62px;border-radius:50%;background:#111;display:grid;place-items:center;font-weight:900}.achievement .bar-wrap{height:12px;background:#2a2a2a;border-radius:999px;margin-top:16px;overflow:hidden}.achievement .bar-fill{height:100%;background:linear-gradient(90deg,#e11d2e,#facc15,#a3e635);border-radius:999px}.achievement-nums{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:14px;text-align:center}.achievement-nums div{background:#101010;border-radius:14px;padding:10px}.achievement-nums span{display:block;color:#aaa;font-size:13px;font-weight:800}
+.subjects{direction:ltr}.subject{direction:rtl}
+.subject-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:8px 0 4px}.subject-head h1{font-size:34px;margin:0}.search-btn{width:44px;height:44px;border-radius:50%;border:1px solid #333;background:#151515;color:#fff;font-size:20px;cursor:pointer;flex:0 0 auto}
+.download-strip{display:flex;align-items:center;justify-content:center;gap:8px;background:#151515;border:1px solid var(--c);border-radius:999px;padding:8px 14px;margin:12px 0;font-size:13px;font-weight:900}
+.lecture-strip{display:flex;align-items:center;gap:10px;background:#151515;border:1px solid #333;border-right:4px solid var(--c);border-radius:16px;padding:10px 12px}.lecture-badge{width:44px;height:44px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-weight:900;flex:0 0 auto}.lecture-strip .grow{flex:1;min-width:0}.lecture-strip b{display:block;text-align:left;font-size:14px;line-height:1.45}.lecture-strip small{color:#aaa;font-weight:800}.lecture-strip .dl{font-size:18px}
+main{padding-bottom:150px!important}.copyright{text-align:center;color:#888;font-size:13px;font-weight:800;padding:34px 10px 6px;direction:ltr}
+.timer-lecture-btn{display:block;width:100%;margin:14px 0;background:linear-gradient(135deg,#e11d2e,#7f1d1d);color:#fff;border:0;border-radius:999px;padding:13px;font-size:16px;font-weight:900;cursor:pointer}
+
+/* 3D models + lecture voice */
+.model-wrap{position:relative;background:radial-gradient(circle at 50% 32%,#2a2f3a,#12141a 55%,#08090c 100%);border:1px solid #333;border-radius:26px;overflow:hidden}
+.model-canvas{display:block;width:100%;height:min(62vh,520px);cursor:grab}
+.model-canvas:active{cursor:grabbing}
+.model-labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.model-label{position:absolute;transform:translate(-50%,-130%);direction:ltr;background:#000a;border:1px solid #ffffff2e;color:#fff;border-radius:999px;padding:2px 8px;font-size:10px;font-weight:800;white-space:nowrap}
+.model-label i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:4px}
+.model-label.sel{border-color:#a3e635;color:#bef264}
+.model-name{position:absolute;top:12px;inset-inline-start:12px;display:none;background:#e11d2e;color:#fff;border-radius:999px;padding:7px 14px;font-weight:900;font-size:14px;box-shadow:0 10px 24px #0009}
+.model-loading{position:absolute;inset:0;display:grid;place-items:center;color:#bbb;font-weight:900}
+.model-tools{display:flex;gap:8px;overflow:auto;padding:12px 0 4px}
+.model-tools button{white-space:nowrap;background:#17171a;border:1px solid #333;color:#fff;border-radius:999px;padding:10px 15px;font-weight:900;direction:ltr}
+.model-tools button.on{background:#a3e635;color:#111;border-color:#a3e635}
+.model-hint{color:#999;font-weight:800;text-align:center;margin:8px 0}
+.model-structs{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.model-structs button{background:#151515;border:1px solid #333;color:#eee;border-radius:999px;padding:8px 13px;font-weight:800;font-size:13px}
+.model-structs button i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+.model-structs button.on{border-color:#a3e635;color:#bef264}
+.model-credit{color:#777;font-size:11px;font-weight:700;text-align:left;margin-top:14px;line-height:1.7}
+.voice-card{background:#121214;border:1px solid #2a2a30;border-radius:26px;padding:21px;position:relative;overflow:hidden}
+.voice-card:before{content:"";position:absolute;inset:0 0 auto;height:5px;background:#facc15}
+.voice-card h3{margin:2px 0 8px;font-size:21px}
+.voice-card p{margin:0 0 14px;color:#aaa;line-height:1.8;font-weight:700}
+.voice-card audio{width:100%}
+.voice-dl{display:inline-block;margin-top:12px;background:#1b1b1f;border:1px solid #333;border-radius:999px;padding:9px 16px;font-weight:900}
+.ai-page{background:#121214;border:1px solid #2a2a30;border-right:4px solid #a3e635;border-radius:20px;padding:16px;margin-bottom:14px;line-height:1.95}.ai-page h3{margin:0 0 10px;color:#a3e635;font-size:18px}.ai-page h4{margin:16px 0 6px;color:#facc15;font-size:16px}.ai-page p{margin:6px 0}.ai-page .term{text-align:left;font-weight:900;color:#fff;margin:10px 0 2px}.ai-page .save{background:#101a08;border:1px solid #a3e635;border-radius:16px;padding:12px 14px;margin-top:16px;line-height:1.9}
+.ai-page .imp{color:#ff2e3e;font-weight:900}.ai-page .focus{background:#1d070b;border:1px solid #e11d2e;border-right:4px solid #e11d2e;border-radius:14px;padding:10px 14px;margin:14px 0;line-height:1.9}.ai-page .focus b{color:#ff2e3e}
+.ai-page .alert{background:#2a0a0a;border:1px solid #ff2e3e;border-right:5px solid #ff2e3e;border-radius:14px;padding:10px 14px;margin:14px 0;line-height:1.9}.ai-page .alert b{color:#ff2e3e}
+.notif-btn{display:block;width:100%;margin:12px 0 0;background:linear-gradient(135deg,#facc15,#f59e0b);color:#111;border:0;border-radius:999px;padding:14px;font-size:16px;font-weight:900;cursor:pointer}
+.notif-btn.on{background:#151515;color:#a3e635;border:1px solid #a3e635}
+.notif-note{color:#999;font-weight:800;text-align:center;margin:8px 0 0;line-height:1.8}
+
+.tabs2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}.tabs2 button{border:1px solid #333;background:#151515;color:#fff;border-radius:999px;padding:13px;font-weight:900;font-size:16px;cursor:pointer}.tabs2 button.on{background:#a3e635;color:#111;border-color:#a3e635}
+.lec-row{display:flex;align-items:center;gap:10px;background:#151515;border:1px solid #333;border-radius:18px;padding:12px;margin-bottom:10px}.lec-row .grow{flex:1;min-width:0}.lec-row b{display:block;text-align:left;font-size:14px;line-height:1.45}.lec-row small{color:#aaa;font-weight:800}
+.mark{border:1px solid #333;background:#1b1b1f;color:#fff;border-radius:999px;padding:8px 11px;font-weight:900;font-size:12px;cursor:pointer;white-space:nowrap}.mark.on-s{background:#a3e635;color:#111;border-color:#a3e635}.mark.on-r{background:#e11d2e;border-color:#e11d2e}
+.copyright{text-align:center;color:#888;font-size:13px;font-weight:800;padding:34px 10px 6px;direction:ltr}
+</style></head><body>
+<main class="wrap" id="app"></main>
+<script>
+const subjects=[
+{name:'Anatomy',short:'Anatomy',color:'#e11d2e'},{name:'Histology',short:'Histo',color:'#ff8a00'},
+{name:'Biochemistry',short:'Bio',color:'#facc15'},{name:'Physiology',short:'Physiology',color:'#00e676'},
+{name:'Microbiology',short:'Micro',color:'#9b5cff'},{name:'Parasitology',short:'Para',color:'#00c2ff'},
+{name:'Pharmacology',short:'Pharma',color:'#a3e635'},{name:'Pathology',short:'Patho',color:'#ff4d6d'}];
+const lectureData=[
+[1,'Anatomy','Anatomy of the Endocrine Glands',1,3],[2,'Histology','Overview of the Histology of Endocrine Glands & Histology of the Pituitary Gland',1,9],
+[3,'Biochemistry','Signal Transduction and Mechanism of Action of Hormones',1,24],[4,'Physiology','Endocrine Introduction',1,37],
+[5,'Physiology','Anterior Pituitary Hormones and Growth Hormone',1,42],[6,'Physiology','Posterior Pituitary Hormones — ADH and Oxytocin',1,51],
+[7,'Pathology','Pathology of Pituitary Gland',1,55],[8,'Pathology','Pathology of Pituitary Gland',1,60],
+[9,'Pharmacology','Hypothalamic and Pituitary Hormones',1,65],[10,'Anatomy','Anatomy of Thyroid and Parathyroid Glands',1,72],
+[11,'Histology','Histology of Thyroid & Parathyroid Glands',1,78],[12,'Physiology','Thyroid Gland',2,3],
+[13,'Physiology','Calcium Metabolism',2,11],[14,'Microbiology','Immunological Basis of Some Endocrine Disorders',2,17],
+[15,'Pathology','Thyroid and Parathyroid Pathology I',2,22],[16,'Pathology','Thyroid and Parathyroid Pathology II',2,28],
+[17,'Pathology','Thyroid Carcinoma and Parathyroid Pathology',2,33],[18,'Pharmacology','Thyroid and Parathyroid Pharmacology I',2,37],
+[19,'Pharmacology','Thyroid and Parathyroid Pharmacology II',2,45],[20,'Anatomy','Anatomy of Adrenal Glands',2,51],
+[21,'Histology','Histology of Adrenal Gland and Endocrine Pancreas',2,57],[22,'Physiology','Normal Function of Adrenal Gland I',2,65],
+[23,'Physiology','Normal Function of Adrenal Gland II',2,69]].map(([n,subject,title,week,page])=>({id:'L'+n,n,subject,title,week,page,file:'files/lectures/L'+n+'.pdf'}));
+const app=document.getElementById('app');
+let progress=JSON.parse(localStorage.getItem('bebo-apps-progress')||'{}');
+function saveProgress(){localStorage.setItem('bebo-apps-progress',JSON.stringify(progress))}
+let view='timer';
+function header(){return `<div class="top"><div class="logo">Bebo <span>Apps</span></div><div class="pill">ERD Block</div></div>
+<div class="tabs2"><button class="${view==='timer'?'on':''}" onclick="showView('timer')">⏱ Timer</button><button class="${view==='progress'?'on':''}" onclick="showView('progress')">تقدمك في البلوك</button></div>`}
+function showView(v){view=v;if(v==='timer')timerPage();else progressPage()}
+function progressPage(){clearInterval(tick);const total=lectureData.length,done=lectureData.filter(l=>progress[l.id]?.studied).length,left=total-done,pct=Math.round(done/total*100);
+app.innerHTML=header()+`<section class="achievement"><div class="achievement-top"><div><small>تقدمك في البلوك</small><div class="pct">${pct}%</div></div><div class="ring" style="background:conic-gradient(#a3e635 ${pct*3.6}deg,#2a2a2a 0)"><div>${done}/${total}</div></div></div>
+<div class="bar-wrap"><div class="bar-fill" style="width:${pct}%"></div></div>
+<div class="achievement-nums"><div><span>الكل</span><b>${total}</b></div><div><span>ذاكرت</span><b>${done}</b></div><div><span>فاضللك</span><b>${left}</b></div></div></section>
+<div class="section"><h2>المحاضرات</h2><span>L1 - L${total}</span></div>`+
+lectureData.map(l=>{const s=subjects.find(x=>x.name===l.subject);const p=progress[l.id]||{};
+return `<div class="lec-row" style="border-right:4px solid ${s.color}"><span class="lecture-badge" style="background:${s.color}" dir="ltr">L${l.n}</span><div class="grow"><b dir="ltr">${l.title}</b><small>${s.short} · Week ${l.week}</small></div>
+<button class="mark ${p.studied?'on-s':''}" onclick="toggleMark(${l.n},'studied')">${p.studied?'✓ ':''}ذاكرتها</button>
+<button class="mark ${p.reviewed?'on-r':''}" onclick="toggleMark(${l.n},'reviewed')">${p.reviewed?'✓ ':''}راجعتها</button></div>`}).join('')+
+`<div class="copyright">© 2026 Abanoub Mousa. All rights reserved.</div>`}
+function toggleMark(n,k){const id='L'+n;progress[id]=progress[id]||{};progress[id][k]=!progress[id][k];saveProgress();progressPage()}
+/* Timer */
+const deptMap={};[['Anatomy',[1,2,3,11,12,13,22,23,24,31,32,33,44,48,49,59,60,64]],['Histology',[4,5,14,27,61,65]],['Physiology',[6,7,8,9,17,18,25,26,28,29,30,40,43,45,51,52,53,54,57,58,62,63,67,68]],['Biochemistry',[10,69]],['Pathology',[15,16,34,55,56]],['Pharmacology',[19,20,21,46,47,66,70]],['Parasitology',[35,36,41,42]],['Microbiology',[37,38,39,50]]].forEach(([d,ns])=>ns.forEach(n=>deptMap[n]=d));
+let timer=JSON.parse(localStorage.getItem('bebo-apps-timer')||'null');
+let sessions=JSON.parse(localStorage.getItem('bebo-apps-sessions')||'[]');
+let summary=JSON.parse(localStorage.getItem('bebo-apps-summary')||'null');
+let lapOpen=false,confirmAction='',voiceOn=false,recognition=null,tick=null;
+function saveTimer(){localStorage.setItem('bebo-apps-timer',JSON.stringify(timer));localStorage.setItem('bebo-apps-sessions',JSON.stringify(sessions));localStorage.setItem('bebo-apps-summary',JSON.stringify(summary))}
+function fmt(ms){ms=Math.max(0,Math.floor(ms/1000));const h=String(Math.floor(ms/3600)).padStart(2,'0'),m=String(Math.floor(ms%3600/60)).padStart(2,'0'),s=String(ms%60).padStart(2,'0');return `${h}:${m}:${s}`}
+function mins(ms){return Math.round(ms/60000)}
+function arNum(n){return String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d])}
+function durAr(ms){let m=mins(ms);if(m<1)return 'أقل من دقيقة';const h=Math.floor(m/60);m%=60;const hp=h===1?'ساعة':h===2?'ساعتين':h<=10?h+' ساعات':h+' ساعة';const mp=m===1?'دقيقة':m===2?'دقيقتين':m<=10?m+' دقايق':m+' دقيقة';return h?(m?hp+' و '+mp:hp):mp}
+function durEn(ms){let m=mins(ms);if(m===0)return 'zero minutes';const h=Math.floor(m/60);m%=60;const words=['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve'];const num=n=>words[n]||n;let out=[];if(h)out.push(num(h)+(h===1?' hour':' hours'));if(m)out.push(num(m)+(m===1?' minute':' minutes'));return out.join(' ')}
+function cairoTime(ms){return new Intl.DateTimeFormat('ar-EG',{timeZone:'Africa/Cairo',hour:'numeric',minute:'2-digit',hour12:true}).format(new Date(ms))}
+function cairoDate(ms){return new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Cairo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(ms))}
+function lectureTitle(raw){const m=String(raw).match(/[0-9٠-٩]{1,2}/);if(!m)return raw;const n=parseInt(m[0].replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)));const l=lectureData.find(x=>x.n===n);if(l)return `L${n} ${l.subject} — ${l.title}`;return deptMap[n]?`Lecture ${n} ${deptMap[n]}`:raw}
+function openTimerForLecture(n){localStorage.setItem('bebo-apps-pending-lecture',String(n));showView('timer')}
+function phaseMs(t,now=Date.now()){let prep=t.prepMs,actual=t.actualMs;if(t.running){if(t.phase==='prep')prep+=now-t.segmentStartMs;else actual+=now-t.segmentStartMs}return{prep,actual,total:prep+actual}}
+function currentLapMs(t,now=Date.now()){const p=phaseMs(t,now);const cur=t.phase==='prep'?p.prep:p.actual;return Math.max(0,cur-t.lapBaseMs)}
+function startTimer(phase){const input=document.getElementById('lectureInput');const pending=localStorage.getItem('bebo-apps-pending-lecture');if(input&&pending){input.value=pending;localStorage.removeItem('bebo-apps-pending-lecture');const l=lectureData.find(x=>x.n==pending);const prev=document.getElementById('lecturePreview');if(prev&&l)prev.textContent=`L${l.n} ${l.subject} — ${l.title}`}const raw=input.value.trim();if(!raw){document.getElementById('timerError').textContent='اكتب رقم المحاضرة الأول';return}
+timer={lecture:lectureTitle(raw),raw,phase,running:true,segmentStartMs:Date.now(),prepMs:0,actualMs:0,pauseStartMs:null,lastPauseMs:0,pauses:[],startedAtMs:Date.now(),lapBaseMs:0,lapCount:0,lapDurationsMs:[]};summary=null;confirmAction='';saveTimer();timerPage()}
+function pauseTimer(){if(!timer||!timer.running)return;const now=Date.now(),p=phaseMs(timer,now);timer.prepMs=p.prep;timer.actualMs=p.actual;timer.running=false;timer.pauseStartMs=now;saveTimer();timerPage()}
+function resumeTimer(){if(!timer||timer.running)return;const now=Date.now();if(timer.pauseStartMs){timer.pauses.push({start:timer.pauseStartMs,end:now});timer.lastPauseMs=now-timer.pauseStartMs}timer.pauseStartMs=null;timer.running=true;timer.segmentStartMs=now;saveTimer();timerPage()}
+function finishPrep(){if(!timer||timer.phase!=='prep')return;const now=Date.now(),p=phaseMs(timer,now);timer.prepMs=p.prep;timer.actualMs=p.actual;if(timer.pauseStartMs){timer.pauses.push({start:timer.pauseStartMs,end:now});timer.lastPauseMs=now-timer.pauseStartMs;timer.pauseStartMs=null}timer.phase='actual';timer.running=true;timer.segmentStartMs=now;timer.lapBaseMs=0;timer.lapCount=0;timer.lapDurationsMs=[];saveTimer();timerPage()}
+function finishTimer(){if(!timer)return;const now=Date.now(),p=phaseMs(timer,now);if(timer.pauseStartMs)timer.pauses.push({start:timer.pauseStartMs,end:now});
+const pauseMs=timer.pauses.reduce((a,x)=>a+(x.end-x.start),0);
+const s={id:Date.now(),lecture:timer.lecture,mode:timer.phase==='revision'?'revision':'study',prepMs:p.prep,actualMs:p.actual,totalMs:p.total,pauses:timer.pauses,pauseMs,startedAtMs:timer.startedAtMs,finishedAtMs:now,date:cairoDate(now)};
+sessions.unshift(s);summary=s;const _n=parseInt(String(timer.lecture).match(/\d+/)?.[0]);const _l=lectureData.find(x=>x.n===_n);if(_l){progress[_l.id]=progress[_l.id]||{};if(s.mode==='revision')progress[_l.id].reviewed=true;else progress[_l.id].studied=true;saveProgress()}timer=null;confirmAction='';saveTimer();timerPage()}
+function resetTimer(){if(!timer)return;timer.prepMs=0;timer.actualMs=0;timer.pauses=[];timer.lastPauseMs=0;timer.pauseStartMs=null;timer.running=true;timer.segmentStartMs=Date.now();timer.startedAtMs=Date.now();timer.lapBaseMs=0;timer.lapCount=0;timer.lapDurationsMs=[];confirmAction='';saveTimer();timerPage()}
+function lapTimer(){if(!timer)return;const cur=currentLapMs(timer);if(cur<1000)return;timer.lapDurationsMs.push(cur);const p=phaseMs(timer);timer.lapBaseMs=timer.phase==='prep'?p.prep:p.actual;timer.lapCount++;saveTimer();timerPage()}
+function timerPage(){clearInterval(tick);
+let main='';
+if(!timer){main=`<section class="glass"><div class="tlabel">رقم المحاضرة — القسم بيظهر لوحده بالإنجليزي</div><input class="tinput" id="lectureInput" placeholder="مثال: 37"><div class="preview" id="lecturePreview"></div><div class="error" id="timerError"></div>
+<button class="tbtn gold" onclick="startTimer('prep')">ابدأ تحضير<small>جهّز المحاضرة الأول</small></button>
+<button class="tbtn redbtn" onclick="startTimer('actual')">ابدأ مذاكرة فعلية على طول<small>ادخل في المذاكرة على طول</small></button>
+<button class="tbtn teal" onclick="startTimer('revision')">ابدأ مراجعة<small>راجع محاضرة ذاكرتها قبل كده</small></button></section>`}
+else{const now=Date.now(),p=phaseMs(timer,now),lap=currentLapMs(timer,now),phaseTotal=timer.phase==='prep'?p.prep:p.actual;
+const pauseTotal=timer.pauses.reduce((a,x)=>a+x.end-x.start,0)+(timer.pauseStartMs?now-timer.pauseStartMs:0);
+const phaseName=timer.phase==='prep'?'⚙ تحضير':timer.phase==='revision'?'مراجعة':'مذاكرة فعلية';
+main=`<span class="phase-pill phase-${timer.phase}">${phaseName} — ${timer.running?'شغال':'واقف'}</span><section class="glass">
+<div class="live-top"><button class="reset" onclick="askConfirm('reset')">Reset</button><div class="lecture-pill">📖 ${timer.lecture.replace('Lecture ','L ')}</div></div>
+<div class="clock" id="clock">${fmt(lap)}</div><div class="total"><b>Total</b> <span id="phaseTotal">${fmt(phaseTotal)}</span>${timer.lapCount?` <span>Lap ${timer.lapCount+1}</span>`:''}</div>
+<div class="lapbar"><button onclick="lapOpen=!lapOpen;timerPage()">Lap details ${lapOpen?'▲':'▼'}</button><button onclick="lapTimer()" ${lap<1000?'disabled':''}>Lap</button></div>
+${lapOpen?`<div class="laplist">${timer.lapDurationsMs.length?timer.lapDurationsMs.map((d,i)=>`<div class="laprow"><b>Lap ${i+1}</b><span>${mins(d)} min&nbsp;&nbsp;${fmt(d)}</span></div>`).join(''):'<div class="laprow"><span>No laps yet</span></div>'}</div>`:''}
+${timer.phase==='revision'?`<div class="totals one"><div><b>مراجعة:</b> <span class="time">${fmt(p.actual)}</span><small>${durEn(p.actual)}</small></div></div>`:`<div class="totals"><div><b>تحضير:</b> <span class="time">${fmt(p.prep)}</span><small>${durEn(p.prep)}</small></div><div><b>مذاكرة:</b> <span class="time">${fmt(p.actual)}</span><small>${durEn(p.actual)}</small></div></div>`}
+<div class="status">بدأت ${timer.phase==='revision'?'المراجعة':'المذاكرة'} الساعة ${cairoTime(timer.startedAtMs)} — عدّى ${durAr(now-timer.startedAtMs)} من بدايتها
+${timer.pauseStartMs?`<br><span class="goldtext">واقف من ${durAr(now-timer.pauseStartMs)}</span>`:timer.lastPauseMs?`<br>آخر وقفة خدت ${durAr(timer.lastPauseMs)}`:''}
+${timer.pauses.length||timer.pauseStartMs?`<br><span class="goldtext">وقفات لحد دلوقتي:</span> ${timer.pauses.length+(timer.pauseStartMs?1:0)} — إجمالي ${durAr(pauseTotal)}`:''}</div>
+${timer.pauseStartMs&&now-timer.pauseStartMs>15*60000?'<div class="alert">الوقفة عدّت الـ 15 دقيقة يا بيبو — ارجع كمّل 💪</div>':''}
+${confirmAction==='reset'?`<button class="tbtn redbtn" onclick="resetTimer()">متأكد — صفّر التايمر خالص</button><button class="tbtn ghost" onclick="confirmAction='';timerPage()">إلغاء</button>`:''}
+${timer.running?'<button class="tbtn redbtn" onclick="pauseTimer()">❚❚ وقف</button>':'<button class="tbtn gold" onclick="resumeTimer()">كمّل ▶</button>'}
+${timer.phase==='prep'?'<button class="tbtn petrol" onclick="finishPrep()">خلصت التحضير — ابدأ المذاكرة</button>':''}
+<button class="tbtn lime" onclick="finishTimer()">خلصت المحاضرة ✓</button>
+${confirmAction==='discard'?`<button class="tbtn redbtn" onclick="timer=null;confirmAction='';saveTimer();timerPage()">متأكد — امسح من غير حفظ</button><button class="tbtn ghost" onclick="confirmAction='';timerPage()">إلغاء</button>`:'<button class="tbtn ghost" onclick="askConfirm(\'discard\')">امسح الجلسة من غير حفظ</button>'}
+</section>`}
+const summaryHtml=summary?`<section class="glass summary"><h3>خلصت ${summary.lecture} ✅</h3>
+${summary.mode==='revision'?`<div class="srow"><b>مراجعة</b><span>${durAr(summary.actualMs)}</span></div>`:`<div class="srow"><b>تحضير</b><span>${durAr(summary.prepMs)}</span></div><div class="srow"><b>مذاكرة فعلية</b><span>${durAr(summary.actualMs)}</span></div><div class="srow"><b>الإجمالي</b><span>${durAr(summary.totalMs)}</span></div>`}
+<div class="srow"><b>وقفات</b><span>${summary.pauses.length} وقفة — ${durAr(summary.pauseMs)}</span></div>
+<p class="status">بدأت ${summary.mode==='revision'?'المراجعة':'المذاكرة'} الساعة ${cairoTime(summary.startedAtMs)}<br>اتسجلت في السجل بتاريخ ${summary.date}</p>
+<button class="tbtn ghost" onclick="summary=null;saveTimer();timerPage()">تمام</button></section>`:'';
+const history=sessions.length?sessions.map(s=>`<section class="glass"><div style="direction:ltr;font-weight:900;font-size:19px">${s.lecture}</div><div class="status" style="text-align:right">${s.date} · بدأت ${s.mode==='revision'?'المراجعة':'المذاكرة'} الساعة ${cairoTime(s.startedAtMs)}</div>
+${s.mode==='revision'?`<div class="srow"><b>مراجعة</b><span>${durAr(s.actualMs)}</span></div>`:`<div class="srow"><b>تحضير</b><span>${durAr(s.prepMs)}</span></div><div class="srow"><b>مذاكرة</b><span>${durAr(s.actualMs)}</span></div><div class="srow"><b>إجمالي</b><span>${durAr(s.totalMs)}</span></div>`}
+<div class="srow"><b>وقفات</b><span>${s.pauses.length} — إجمالي ${durAr(s.pauseMs)}</span></div>
+${s.pauses.map((p,i)=>`<div class="status" style="text-align:right">وقفة ${i+1}: ${durAr(p.end-p.start)} — بدأت ${cairoTime(p.start)}</div>`).join('')}
+<button class="tbtn ghost" onclick="deleteSession(${s.id})">حذف</button></section>`).join(''):'<div class="empty" style="margin-top:14px">لسه مفيش محاضرات متسجلة — أول ما تخلص محاضرة هتظهر هنا.</div>';
+app.innerHTML=header()+`<div class="timer-wrap"><div class="timer-head">🎓 Lecture Timer</div>${main}${summaryHtml}
+<button class="tbtn ${voiceOn?'redbtn':'ghost'} voice" onclick="toggleVoice()">🎤 الاستماع المستمر ${voiceOn?'شغال':'مقفول'}</button>
+<div class="status" id="voiceStatus">${voiceOn?'سامعك دلوقتي — قول: وقف / شغل / كمّل / ابدأ تحضير / ابدأ مذاكرة / ابدأ مراجعة / خلصت':'الأوامر الصوتية: وقف / شغل / كمّل / ابدأ تحضير / ابدأ مذاكرة / ابدأ مراجعة / خلصت'}</div>
+<div class="history-head"><h2>سجل المحاضرات</h2><button class="daybtn" onclick="showDays()">باليوم</button></div>${history}</div><div id="modal"></div>`;
+const input=document.getElementById('lectureInput');
+if(input){input.oninput=()=>{const v=input.value.trim();document.getElementById('lecturePreview').innerHTML=v?`هتتسجل كده: <b>${lectureTitle(v)}</b>`:''}}
+if(timer&&timer.running){tick=setInterval(()=>{if(view!=='timer'){clearInterval(tick);return}const c=document.getElementById('clock'),t=document.getElementById('phaseTotal');if(c)c.textContent=fmt(currentLapMs(timer));if(t){const p=phaseMs(timer);t.textContent=fmt(timer.phase==='prep'?p.prep:p.actual)}},250)}}
+function askConfirm(a){confirmAction=a;timerPage()}
+function deleteSession(id){if(confirm('متأكد إنك عايز تحذف الجلسة دي؟')){sessions=sessions.filter(s=>s.id!==id);saveTimer();timerPage()}}
+function showDays(){const days=[...new Set(sessions.map(s=>s.date))].sort();const modal=document.getElementById('modal');
+modal.innerHTML=`<div class="modal" onclick="if(event.target===this)this.remove()"><div class="dialog"><div class="dialog-head"><h2>باليوم</h2><button class="close" onclick="document.getElementById('modal').innerHTML=''">✕</button></div>
+${days.length?days.map(d=>`<button class="dayrow" onclick="showDay('${d}')"><span>${new Intl.DateTimeFormat('ar-EG',{timeZone:'Africa/Cairo',weekday:'long'}).format(new Date(d+'T12:00:00Z'))}</span><span dir="ltr">${d} ‹</span></button>`).join(''):'<div class="empty">لسه مفيش أيام متسجلة.</div>'}</div></div>`}
+function showDay(date){const items=[];sessions.filter(s=>s.date===date).forEach(s=>{let x=items.find(i=>i.lecture===s.lecture);if(!x){x={lecture:s.lecture,studied:false,revised:false};items.push(x)}if(s.mode==='revision')x.revised=true;else x.studied=true});
+document.getElementById('modal').innerHTML=`<div class="modal" onclick="if(event.target===this)this.remove()"><div class="dialog"><div class="dialog-head"><h2>${date}</h2><button class="close" onclick="document.getElementById('modal').innerHTML=''">✕</button></div>
+<button class="tbtn ghost" onclick="showDays()">رجوع ›</button>${items.map(x=>`<div class="dayrow"><span dir="ltr">${x.lecture}</span><span>${x.studied?'<span class="studied">studied</span>':''} ${x.revised?'<span class="revised">revised</span>':''}</span></div>`).join('')}</div></div>`}
+function toggleVoice(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;const st=document.getElementById('voiceStatus');
+if(!SR){if(st)st.textContent='الأوامر الصوتية مش مدعومة في المتصفح ده — الأزرار والكيبورد شغالين عادي.';return}
+if(voiceOn){voiceOn=false;recognition&&recognition.stop();timerPage();return}
+voiceOn=true;recognition=new SR();recognition.lang='ar-EG';recognition.continuous=true;recognition.interimResults=false;
+recognition.onresult=e=>{const text=e.results[e.results.length-1][0].transcript.trim();voiceCommand(text)};
+recognition.onend=()=>{if(voiceOn)setTimeout(()=>{try{recognition.start()}catch(e){}},450)};
+recognition.start();timerPage()}
+function voiceCommand(text){const t=text.replace(/[ً-ٟ]/g,'');
+if(t.includes('خلصت')||t.includes('خلص'))finishTimer();
+else if(t.includes('وقف'))pauseTimer();
+else if(t.includes('تحضير')&&!timer)startTimer('prep');
+else if((t.includes('مراجعة')||t.includes('راجع'))&&!timer)startTimer('revision');
+else if(t.includes('مذاكرة')||t.includes('ذاكر')){if(timer&&timer.phase==='prep')finishPrep();else if(!timer)startTimer('actual')}
+else if(t.includes('شغل')||t.includes('كمل')||t.includes('كمّل')){if(timer)resumeTimer();else startTimer('prep')}}
+document.addEventListener('keydown',e=>{if(view!=='timer'||/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;
+if(['s','S','س'].includes(e.key))pauseTimer();if(['r','R','ر'].includes(e.key))resumeTimer()});
+
+const _timerPage=timerPage;
+timerPage=function(){_timerPage();app.insertAdjacentHTML('afterbegin',header());app.insertAdjacentHTML('beforeend','<div class="copyright">© 2026 Abanoub Mousa. All rights reserved.</div>')};
+timerPage();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script></body></html>

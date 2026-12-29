@@ -1,0 +1,1 @@
+{"name": "Bebo Apps", "short_name": "Bebo Apps", "description": "Timer وتقدم بلوك Endocrine", "lang": "ar", "dir": "rtl", "display": "standalone", "start_url": "./", "scope": "./", "background_color": "#070708", "theme_color": "#070708", "icons": [{"src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}]}
