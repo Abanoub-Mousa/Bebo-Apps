@@ -174,7 +174,7 @@ const app=document.getElementById('app');
 let progress=JSON.parse(localStorage.getItem('bebo-apps-progress')||'{}');
 function saveProgress(){localStorage.setItem('bebo-apps-progress',JSON.stringify(progress))}
 let view='timer';
-function header(){return `<div class="top"><div class="logo">ANU3 <span>Timer</span></div><div class="pill">ERD Block</div></div>
+function header(){return `<div class="top"><div></div><div class="pill">ERD Block</div></div>
 <div class="tabs2"><button class="${view==='timer'?'on':''}" onclick="showView('timer')">⏱ Timer</button><button class="${view==='progress'?'on':''}" onclick="showView('progress')">تقدمك في البلوك</button></div>`}
 function showView(v){view=v;if(v==='timer')timerPage();else progressPage()}
 function progressPage(){clearInterval(tick);const total=lectureData.length,done=lectureData.filter(l=>progress[l.id]?.studied).length,left=total-done,pct=Math.round(done/total*100);
