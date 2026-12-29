@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Bebo Apps</title><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#070708"><link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>ANU3 Timer</title><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#070708"><link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#070708;color:#f5f5f0;font-family:Cairo,system-ui,sans-serif;font-size:15px}
@@ -174,7 +174,7 @@ const app=document.getElementById('app');
 let progress=JSON.parse(localStorage.getItem('bebo-apps-progress')||'{}');
 function saveProgress(){localStorage.setItem('bebo-apps-progress',JSON.stringify(progress))}
 let view='timer';
-function header(){return `<div class="top"><div class="logo">Bebo <span>Apps</span></div><div class="pill">ERD Block</div></div>
+function header(){return `<div class="top"><div class="logo">ANU3 <span>Timer</span></div><div class="pill">ERD Block</div></div>
 <div class="tabs2"><button class="${view==='timer'?'on':''}" onclick="showView('timer')">⏱ Timer</button><button class="${view==='progress'?'on':''}" onclick="showView('progress')">تقدمك في البلوك</button></div>`}
 function showView(v){view=v;if(v==='timer')timerPage();else progressPage()}
 function progressPage(){clearInterval(tick);const total=lectureData.length,done=lectureData.filter(l=>progress[l.id]?.studied).length,left=total-done,pct=Math.round(done/total*100);
