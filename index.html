@@ -227,7 +227,7 @@ document.addEventListener('keydown',e=>{if(view!=='timer'||/INPUT|TEXTAREA/.test
 if(['s','S','س'].includes(e.key))pauseTimer();if(['r','R','ر'].includes(e.key))resumeTimer()});
 
 const _timerPage=timerPage;
-timerPage=function(){_timerPage();app.insertAdjacentHTML('afterbegin',header());app.insertAdjacentHTML('beforeend','<div class="copyright">© 2026 Abanoub Mousa. All rights reserved.</div>')};
+timerPage=function(){_timerPage();app.insertAdjacentHTML('beforeend','<div class="copyright">© 2026 Abanoub Mousa. All rights reserved.</div>')};
 timerPage();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script></body></html>
