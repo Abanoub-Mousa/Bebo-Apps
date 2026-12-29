@@ -183,7 +183,7 @@ app.innerHTML=header()+`<section class="achievement"><div class="achievement-top
 <div class="achievement-nums"><div><span>الكل</span><b>${total}</b></div><div><span>ذاكرت</span><b>${done}</b></div><div><span>فاضللك</span><b>${left}</b></div></div></section>
 <div class="section"><h2>المحاضرات</h2><span>L1 - L${total}</span></div>`+
 lectureData.map(l=>{const s=subjects.find(x=>x.name===l.subject);const p=progress[l.id]||{};
-return `<div class="lec-row" style="border-right:4px solid ${s.color}"><span class="lecture-badge" style="background:${s.color}" dir="ltr">L${l.n}</span><div class="grow"><b dir="ltr">${l.title}</b><small>${s.short} · ${l.part}</small></div>
+return `<div class="lec-row" dir="ltr" style="border-left:4px solid ${s.color}"><span class="lecture-badge" style="background:${s.color}" dir="ltr">L${l.n}</span><div class="grow"><b dir="ltr">${s.name} ${l.part}</b></div>
 <button class="mark ${p.studied?'on-s':''}" onclick="toggleMark(${l.n},'studied')">${p.studied?'✓ ':''}ذاكرتها</button>
 <button class="mark ${p.reviewed?'on-r':''}" onclick="toggleMark(${l.n},'reviewed')">${p.reviewed?'✓ ':''}راجعتها</button></div>`}).join('')+
 `<div class="copyright">© 2026 Abanoub Mousa. All rights reserved.</div>`}
